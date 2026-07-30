@@ -1,0 +1,7 @@
+<svg width="512" height="512" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" fill="#0a0a0a"/>
+  <rect x="0" y="29" width="32" height="3" fill="#B91C1C"/>
+  <rect x="0" y="28" width="32" height="1" fill="#C41E1E"/>
+  <rect x="2" y="27" width="28" height="1" fill="#C9A84C"/>
+  <text x="16" y="17" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1">DD</text>
+</svg>

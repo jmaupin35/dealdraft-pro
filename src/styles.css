@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Deal Draft — black / red / gold / white. All values in oklch. */
+  --background: oklch(0.205 0.005 40); /* dark charcoal, faint warmth */
+  --foreground: oklch(0.97 0.004 90); /* off-white */
+  --card: oklch(0.245 0.006 40); /* raised dark surface */
+  --card-foreground: oklch(0.97 0.004 90);
+  --popover: oklch(0.245 0.006 40);
+  --popover-foreground: oklch(0.97 0.004 90);
+  --primary: oklch(0.585 0.221 27); /* vivid red */
+  --primary-hover: oklch(0.52 0.215 27); /* darker red */
+  --primary-foreground: oklch(0.99 0 0); /* white on red */
+  --secondary: oklch(0.275 0.007 40); /* dark gray surface */
+  --secondary-foreground: oklch(0.97 0.004 90);
+  --muted: oklch(0.275 0.007 40);
+  --muted-foreground: oklch(0.72 0.01 80); /* muted light gray */
+  --accent: oklch(0.8 0.142 84); /* gold */
+  --accent-foreground: oklch(0.2 0.03 60); /* near-black on gold */
+  --success: oklch(0.8 0.142 84); /* gold */
+  --warning: oklch(0.8 0.142 84); /* gold */
+  --destructive: oklch(0.585 0.221 27); /* red */
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.8 0.142 84); /* gold focus ring */
+  --surface: oklch(0.245 0.006 40);
+  --chart-1: oklch(0.585 0.221 27); /* red */
+  --chart-2: oklch(0.8 0.142 84); /* gold */
+  --chart-3: oklch(0.97 0.004 90); /* white */
+  --chart-4: oklch(0.68 0.19 35); /* orange-red */
+  --chart-5: oklch(0.72 0.1 84); /* muted gold */
+  --sidebar: oklch(0.185 0.005 40);
+  --sidebar-foreground: oklch(0.97 0.004 90);
+  --sidebar-primary: oklch(0.585 0.221 27);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.8 0.142 84);
+  --sidebar-accent-foreground: oklch(0.2 0.03 60);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.8 0.142 84);
+}
+
+.dark {
+  --background: oklch(0.205 0.005 40);
+  --foreground: oklch(0.97 0.004 90);
+  --card: oklch(0.245 0.006 40);
+  --card-foreground: oklch(0.97 0.004 90);
+  --popover: oklch(0.245 0.006 40);
+  --popover-foreground: oklch(0.97 0.004 90);
+  --primary: oklch(0.585 0.221 27);
+  --primary-hover: oklch(0.52 0.215 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.275 0.007 40);
+  --secondary-foreground: oklch(0.97 0.004 90);
+  --muted: oklch(0.275 0.007 40);
+  --muted-foreground: oklch(0.72 0.01 80);
+  --accent: oklch(0.8 0.142 84);
+  --accent-foreground: oklch(0.2 0.03 60);
+  --success: oklch(0.8 0.142 84);
+  --warning: oklch(0.8 0.142 84);
+  --destructive: oklch(0.585 0.221 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.8 0.142 84);
+  --surface: oklch(0.245 0.006 40);
+  --chart-1: oklch(0.585 0.221 27);
+  --chart-2: oklch(0.8 0.142 84);
+  --chart-3: oklch(0.97 0.004 90);
+  --chart-4: oklch(0.68 0.19 35);
+  --chart-5: oklch(0.72 0.1 84);
+  --sidebar: oklch(0.185 0.005 40);
+  --sidebar-foreground: oklch(0.97 0.004 90);
+  --sidebar-primary: oklch(0.585 0.221 27);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.8 0.142 84);
+  --sidebar-accent-foreground: oklch(0.2 0.03 60);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.8 0.142 84);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Print styles for PDF export */
+@media print {
+  @page {
+    margin: 0.75in;
+  }
+
+  nav,
+  footer,
+  .no-print,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .print-document {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+
+  .print-document .pd-header {
+    margin-bottom: 20pt;
+    padding-bottom: 8pt;
+    border-bottom: 1.5pt solid #111;
+  }
+  .print-document .pd-brand {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .print-document .pd-title {
+    font-size: 23pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 3pt 0 2pt;
+  }
+  .print-document .pd-subtitle {
+    font-size: 12pt;
+    font-style: italic;
+    color: #333;
+    margin-bottom: 6pt;
+  }
+  .print-document .pd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2pt 16pt;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 9pt;
+    color: #555;
+  }
+
+  .print-document .pd-h2 {
+    font-size: 12.5pt;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 15pt 0 5pt;
+    page-break-after: avoid;
+  }
+  .print-document .pd-p {
+    margin: 0 0 7pt;
+    orphans: 3;
+    widows: 3;
+  }
+  .print-document .pd-ul {
+    margin: 0 0 8pt;
+    padding-left: 20pt;
+    list-style: disc;
+  }
+  .print-document .pd-ul li {
+    margin: 0 0 3pt;
+    padding-left: 2pt;
+  }
+  .print-document .pd-hr {
+    border: none;
+    border-top: 0.5pt solid #aaa;
+    margin: 12pt 0;
+  }
+
+  .page-break {
+    page-break-after: always;
+  }
+}
